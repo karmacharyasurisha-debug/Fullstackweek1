@@ -1,0 +1,34 @@
+CREATE TABLE Level (
+  LevelID INT AUTO_INCREMENT PRIMARY KEY,
+  LevelName VARCHAR(30) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE Course (
+  CourseID INT AUTO_INCREMENT PRIMARY KEY,
+  Title VARCHAR(100) NOT NULL,
+  Description VARCHAR(255) NOT NULL,
+  ImagePath VARCHAR(255),
+  ImageAlt VARCHAR(255),
+  LengthWeeks INT NOT NULL,
+  LevelID INT NOT NULL,
+  CONSTRAINT fk_course_level
+    FOREIGN KEY (LevelID) REFERENCES Level(LevelID)
+) ENGINE=InnoDB;
+
+CREATE TABLE ResourceCategory (
+  CategoryID INT AUTO_INCREMENT PRIMARY KEY,
+  CategoryName VARCHAR(50) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE Resource (
+  ResourceID INT AUTO_INCREMENT PRIMARY KEY,
+  Title VARCHAR(100) NOT NULL,
+  Description VARCHAR(255) NOT NULL,
+  Url VARCHAR(255) NOT NULL,
+  CourseID INT NOT NULL,
+  CategoryID INT NOT NULL,
+  CONSTRAINT fk_resource_course
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID),
+  CONSTRAINT fk_resource_category
+    FOREIGN KEY (CategoryID) REFERENCES ResourceCategory(CategoryID)
+) ENGINE=InnoDB;

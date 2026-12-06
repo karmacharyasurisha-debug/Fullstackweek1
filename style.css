@@ -240,3 +240,22 @@ footer p {
     grid-template-columns: 3fr 1fr;
   }
 }
+/* WEEK 2 ADDITIONS */
+.card-meta {
+  display: block;
+  margin: 0 1rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #55657a;
+}
+
+.glance-list {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.total {
+  margin: 0;
+  font-weight: 700;
+  color: #1f3b8a;
+}
