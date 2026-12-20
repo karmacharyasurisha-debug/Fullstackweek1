@@ -1,5 +1,8 @@
 <?php
+require_once 'auth_check.php';
+require_once 'session_config.php';
 require __DIR__ . '/connect.php';
+
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
@@ -150,6 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <li><a href="index.php#courses">Courses</a></li>
         <li><a href="index.php#resources">Resources</a></li>
         <li><a href="add.php">Add Resource</a></li>
+        <li><a href="logout.php">Logout</a></li>
       </ul>
     </nav>
   </header>

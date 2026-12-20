@@ -1,6 +1,8 @@
 <?php
 require_once 'functions.php';
+require_once 'session_config.php';
 require __DIR__ . '/connect.php';
+
 
 
 $search  = trim($_GET['q'] ?? '');

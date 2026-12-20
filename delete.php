@@ -1,5 +1,8 @@
 <?php
+require_once 'auth_check.php';
+require_once 'session_config.php';
 require __DIR__ . '/connect.php';
+
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
